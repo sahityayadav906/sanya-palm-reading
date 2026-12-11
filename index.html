@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SANYA • Sacred Palmistry Atelier | 12+ Years Experience</title>
+  <meta name="description" content="World-class Vedic & Intuitive Palm Reading by Sanya (12+ Years Experience). Readings starting from ₹222. Connect directly on WhatsApp: +91 9580834518." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050408;
+      --bg-deep: #0b0914;
+      --bg-card: rgba(16, 13, 28, 0.65);
+      --gold-100: #fff6d6;
+      --gold-300: #f3d078;
+      --gold-400: #d4af37;
+      --gold-500: #b8860b;
+      --gold-glow: rgba(212, 175, 55, 0.45);
+      --emerald-wa: #25d366;
+      --text-main: #f6efe2;
+      --text-muted: #b4a998;
+      --border-gold: rgba(212, 175, 55, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (pointer: coarse) {
+      html, body { cursor: auto; }
+      .cursor-ring, .cursor-dot { display: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-void); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold-400), var(--gold-500));
+      border-radius: 99px;
+    }
+
+    .font-display { font-family: 'Cinzel Decorative', serif; }
+
+    /* Custom Magnetic Cursor */
+    .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 38px; height: 38px;
+      border: 1.5px solid var(--gold-300);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      mix-blend-mode: screen;
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+    .cursor-ring.active {
+      width: 60px; height: 60px;
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--gold-100);
+    }
+    .cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 6px; height: 6px;
+      background: var(--gold-100);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px #fff;
+    }
+
+    /* Cosmic Canvas Background */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .aura-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(139, 92, 246, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(212, 175, 55, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.06), transparent 60%);
+      animation: auraPulse 12s ease-in-out infinite alternate;
+    }
+    @keyframes auraPulse {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Glass Navbar */
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 1180px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: rgba(10, 8, 18, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--gold-100);
+    }
+    .brand-sigil {
+      width: 34px; height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--gold-400);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.25), transparent);
+      animation: spinSlow 18s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .brand-text {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, var(--gold-100), var(--gold-400));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--gold-300); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: #09070d;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.7);
+    }
+
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 0 70px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+    }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 110px; }
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-wa);
+      box-shadow: 0 0 12px var(--emerald-wa);
+      animation: pulseDot 1.8s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 1.1;
+      font-weight: 900;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fffdf7 0%, var(--gold-300) 45%, #d4af37 75%, #fff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-style: italic;
+      color: var(--gold-100);
+      margin-bottom: 18px;
+      opacity: 0.92;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 960px) { .hero-desc { margin-left: auto; margin-right: auto; } }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 960px) { .hero-actions { justify-content: center; } }
+
+    .btn-primary-wa {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 35px rgba(37, 211, 102, 0.35);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .btn-primary-wa::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-25deg);
+      animation: btnShine 3.8s infinite;
+    }
+    @keyframes btnShine {
+      0%, 60% { left: -100%; }
+      100% { left: 180%; }
+    }
+    .btn-primary-wa:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 45px rgba(37, 211, 102, 0.55);
+    }
+
+    .btn-gold-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-400);
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--gold-100);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-gold-outline:hover {
+      background: rgba(212, 175, 55, 0.18);
+      box-shadow: 0 0 28px var(--gold-glow);
+      transform: translateY(-2px);
+    }
+
+    .hero-trust {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+    @media (max-width: 960px) { .hero-trust { justify-content: center; } }
+    .trust-item strong { color: var(--gold-300); font-size: 1.05rem; }
+
+    /* Living Sacred Palm Stage */
+    .palm-stage {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1.08;
+      display: grid;
+      place-items: center;
+    }
+
+    .astrolabe-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.25);
+      pointer-events: none;
+    }
+    .ring-1 { width: 96%; height: 96%; animation: spinSlow 45s linear infinite; }
+    .ring-2 {
+      width: 80%; height: 80%;
+      border-style: solid;
+      border-color: rgba(139, 92, 246, 0.22);
+      animation: spinReverse 32s linear infinite;
+    }
+    .ring-3 {
+      width: 108%; height: 108%;
+      border: 1px dotted rgba(212, 175, 55, 0.15);
+      animation: spinSlow 70s linear infinite;
+    }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    .palm-svg-wrap {
+      position: relative;
+      width: 82%;
+      height: 88%;
+      z-index: 3;
+      filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.22));
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 8%; right: 8%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-100), #38bdf8, var(--gold-100), transparent);
+      box-shadow: 0 0 22px #38bdf8, 0 0 38px var(--gold-300);
+      border-radius: 99px;
+      opacity: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .palm-stage.scanning .scan-beam {
+      opacity: 1;
+      animation: scanSweep 2.4s ease-in-out infinite;
+    }
+    @keyframes scanSweep {
+      0% { top: 10%; opacity: 0; }
+      15% { opacity: 1; }
+      50% { top: 88%; opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 10%; opacity: 0; }
+    }
+
+    .palm-outline {
+      fill: rgba(212, 175, 55, 0.03);
+      stroke: url(#goldGrad);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .rekha-line {
+      fill: none;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      cursor: pointer;
+      transition: stroke-width 0.3s ease, filter 0.3s ease;
+      animation: flowPulse 4s ease-in-out infinite;
+    }
+    .rekha-line:hover, .rekha-line.active {
+      stroke-width: 5.5;
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+    @keyframes flowPulse {
+      0%, 100% { stroke-opacity: 0.78; }
+      50% { stroke-opacity: 1; }
+    }
+
+    .mount-node { cursor: pointer; transition: transform 0.3s ease; transform-origin: center; }
+    .mount-node:hover { transform: scale(1.35); }
+
+    .palm-hud {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      padding: 14px 18px;
+      background: rgba(12, 10, 22, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      z-index: 12;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    }
+    .hud-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hud-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .hud-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+
+    /* Sections */
+    .section { padding: 96px 0; position: relative; z-index: 2; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 56px; }
+    .section-eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.9rem);
+      color: var(--gold-100);
+      margin-bottom: 14px;
+    }
+    .section-sub { color: var(--text-muted); font-size: 1rem; line-height: 1.65; }
+
+    /* Kinetic Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    @media (max-width: 820px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      padding: 28px 20px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+    .stat-card:hover { transform: translateY(-6px); border-color: var(--gold-300); }
+    .stat-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-400));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+    /* Interactive Destiny Oracle */
+    .oracle-box {
+      background: linear-gradient(145deg, rgba(20, 16, 36, 0.82), rgba(10, 8, 18, 0.9));
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 40px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .oracle-box { grid-template-columns: 1fr; padding: 26px; } }
+    .oracle-group { margin-bottom: 24px; }
+    .oracle-label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 10px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .oracle-chip {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .oracle-chip:hover { border-color: var(--gold-300); color: #fff; }
+    .oracle-chip.selected {
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: #08060c;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
+    }
+
+    .oracle-result-card {
+      padding: 30px;
+      border-radius: 22px;
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), rgba(12, 10, 22, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .oracle-seal { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-300); margin-bottom: 12px; }
+    .oracle-heading { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .oracle-insight { font-size: 0.94rem; line-height: 1.68; color: var(--text-muted); margin-bottom: 22px; }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    .price-card {
+      position: relative;
+      padding: 36px 28px;
+      border-radius: 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .price-card:hover { transform: translateY(-8px); box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65); }
+    .price-card.featured {
+      background: linear-gradient(165deg, rgba(28, 22, 48, 0.9), rgba(12, 10, 22, 0.95));
+      border: 1.5px solid var(--gold-300);
+      box-shadow: 0 0 45px rgba(212, 175, 55, 0.18);
+    }
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: #09070d;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tier-name { font-family: 'Cinzel Decorative', serif; font-size: 1.3rem; color: var(--gold-100); margin-bottom: 8px; }
+    .tier-price { font-family: 'Cinzel Decorative', serif; font-size: 2.7rem; font-weight: 900; color: var(--gold-300); margin: 10px 0 6px; }
+    .tier-price span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+    .tier-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 22px; line-height: 1.5; }
+    .tier-features { list-style: none; margin-bottom: 28px; display: grid; gap: 12px; }
+    .tier-features li { font-size: 0.9rem; color: var(--text-main); display: flex; align-items: flex-start; gap: 10px; }
+    .tier-features li::before { content: '✦'; color: var(--gold-300); flex-shrink: 0; }
+
+    /* 3-Step Journey */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 820px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-card { padding: 32px 26px; border-radius: 22px; background: rgba(15, 12, 26, 0.7); border: 1px solid rgba(212, 175, 55, 0.2); }
+    .step-num { font-family: 'Cinzel Decorative', serif; font-size: 2.4rem; font-weight: 900; color: rgba(212, 175, 55, 0.28); margin-bottom: 12px; }
+    .step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; color: var(--gold-100); margin-bottom: 8px; }
+    .step-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Floating WhatsApp Orb */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .wa-tooltip {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(12, 10, 22, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-100);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+    }
+    .wa-orb {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      animation: waPulse 2.2s infinite;
+      transition: transform 0.25s ease;
+    }
+    .wa-float:hover .wa-orb { transform: scale(1.1); }
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65); }
+      70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border-gold);
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      background: rgba(5, 4, 8, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="aura-bg"></div>
+
+  <nav class="navbar">
+    <a href="#" class="brand">
+      <div class="brand-sigil">✦</div>
+      <span class="brand-text">SANYA PALMISTRY</span>
+    </a>
+    <div class="nav-links">
+      <a href="#palm-explorer">Living Palm</a>
+      <a href="#oracle">Destiny Oracle</a>
+      <a href="#pricing">Readings (₹222+)</a>
+      <a href="#process">How It Works</a>
+    </div>
+    <a href="https://wa.me/919580834518?text=Namaste%20Sanya%20ji!%20I%20would%20like%20to%20book%20a%20palm%20reading%20starting%20at%20%E2%82%B9222." target="_blank" rel="noopener" class="nav-cta">
+      WhatsApp Now
+    </a>
+  </nav>
+
+  <main class="container">
+    <section class="hero" id="palm-explorer">
+      <div class="hero-content">
+        <div class="badge-pill">
+          <span class="badge-dot"></span>
+          <span>12+ Years Mastery • Sacred Hasta Samudrika</span>
+        </div>
+
+        <h1 class="hero-title">Your Destiny Is Written In Golden Light</h1>
+        <p class="hero-subtitle">Intuitive & Vedic Palm Reading by Sanya</p>
+        <p class="hero-desc">
+          Every curve, mount, and micro-line on your palm holds a living map of your love, wealth, karma, and timing. Tap any glowing line on the interactive palm—or scan your destiny—to experience 12+ years of precision palmistry.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/919580834518?text=Namaste%20Sanya%20ji!%20I%20want%20to%20book%20my%20Palm%20Reading%20(starting%20at%20%E2%82%B9222)." target="_blank" rel="noopener" class="btn-primary-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.5 2 2 6.49 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33A10 10 0 0 0 12.03 22C17.56 22 22 17.51 22 11.97 22 6.49 17.56 2 12.03 2zm5.82 14.23c-.25.7-1.44 1.34-1.99 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg>
+            Book Reading • Starts ₹222
+          </a>
+          <button class="btn-gold-outline" id="scanTriggerBtn">
+            ✦ Activate Biometric Palm Scan
+          </button>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item"><strong>12+ Yrs</strong> Experience</div>
+          <div class="trust-item"><strong>₹222</strong> Starting Price</div>
+          <div class="trust-item"><strong>+91 95808 34518</strong> Direct WhatsApp</div>
+        </div>
+      </div>
+
+      <div class="palm-stage" id="palmStage">
+        <div class="astrolabe-ring ring-3"></div>
+        <div class="astrolabe-ring ring-1"></div>
+        <div class="astrolabe-ring ring-2"></div>
+        <div class="scan-beam"></div>
+
+        <div class="palm-svg-wrap">
+          <svg viewBox="0 0 400 460" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff6d6" />
+                <stop offset="50%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#8b5cf6" />
+              </linearGradient>
+              <filter id="glowFilter">
+                <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <path class="palm-outline" d="
+              M 142 425 L 132 355 C 105 330, 82 292, 65 256 C 54 234, 62 215, 78 216
+              C 92 217, 108 242, 122 262 L 124 135 C 124 114, 148 112, 152 135 L 162 210
+              L 168 82 C 168 56, 198 56, 200 82 L 204 202 L 220 72 C 224 44, 254 46, 254 74
+              L 246 206 L 272 102 C 278 78, 304 84, 298 110 L 276 232
+              C 286 278, 280 338, 254 378 L 244 425 Z
+            " />
+
+            <path class="rekha-line active"
+              data-title="Heart Line (Hridaya Rekha)"
+              data-planet="Venus & Moon Alignment"
+              data-desc="Reveals emotional depth, soulmate timing, marriage harmony, and unspoken desires of your heart."
+              stroke="#fb7185"
+              d="M 278 228 Q 225 225 162 198" />
+
+            <path class="rekha-line"
+              data-title="Head Line (Mastishk Rekha)"
+              data-planet="Mercury & Jupiter"
+              data-desc="Decodes your intellect, career breakthroughs, creative genius, and major decision crossroads."
+              stroke="#38bdf8"
+              d="M 136 266 Q 204 268 272 292" />
+
+            <path class="rekha-line"
+              data-title="Life Line (Jeevan Rekha)"
+              data-planet="Mars & Vitality Aura"
+              data-desc="Maps your physical vitality, major life transitions, relocation, and protective karmic shields."
+              stroke="#f3d078"
+              d="M 134 260 C 175 292, 186 348, 174 404" />
+
+            <path class="rekha-line"
+              data-title="Fate Line (Bhagya Rekha)"
+              data-planet="Saturn & Destiny Axis"
+              data-desc="Uncovers wealth accumulation, sudden luck shifts, career elevation, and karmic purpose."
+              stroke="#a78bfa"
+              d="M 206 410 Q 208 310 212 206" />
+
+            <path class="rekha-line"
+              data-title="Sun Line (Surya Rekha)"
+              data-planet="Solar Fame & Recognition"
+              data-desc="Indicates recognition, charisma, leadership magnetism, and financial abundance."
+              stroke="#fbbf24"
+              d="M 244 335 Q 246 270 245 212" />
+
+            <g class="mount-node" data-title="Mount of Jupiter (Guru)" data-planet="Leadership & Wisdom" data-desc="Strong ambition, spiritual grace, and natural authority in career and relationships.">
+              <circle cx="152" cy="218" r="7" fill="#f3d078" opacity="0.85" filter="url(#glowFilter)" />
+              <circle cx="152" cy="218" r="13" fill="none" stroke="#f3d078" stroke-width="1" opacity="0.45" />
+            </g>
+
+            <g class="mount-node" data-title="Mount of Venus (Shukra)" data-planet="Love, Luxury & Magnetism" data-desc="Governs romance, artistic taste, comfort, and the warmth you attract into your life.">
+              <circle cx="138" cy="342" r="8" fill="#fb7185" opacity="0.85" filter="url(#glowFilter)" />
+              <circle cx="138" cy="342" r="14" fill="none" stroke="#fb7185" stroke-width="1" opacity="0.45" />
+            </g>
+
+            <g class="mount-node" data-title="Mount of Moon (Chandra)" data-planet="Intuition & Foreign Travel" data-desc="Reveals subconscious gifts, overseas opportunities, and imaginative brilliance.">
+              <circle cx="256" cy="348" r="7" fill="#38bdf8" opacity="0.85" filter="url(#glowFilter)" />
+              <circle cx="256" cy="348" r="13" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.45" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="palm-hud">
+          <div class="hud-tag">
+            <span id="hudPlanet">✦ VENUS & MOON ALIGNMENT</span>
+            <span>TAP ANY LINE</span>
+          </div>
+          <div class="hud-title" id="hudTitle">Heart Line (Hridaya Rekha)</div>
+          <div class="hud-desc" id="hudDesc">Reveals emotional depth, soulmate timing, marriage harmony, and unspoken desires of your heart.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" style="padding-top: 20px;">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">12+</div><div class="stat-label">Years of Mastery</div></div>
+        <div class="stat-card"><div class="stat-num">15K+</div><div class="stat-label">Palms Decoded</div></div>
+        <div class="stat-card"><div class="stat-num">₹222</div><div class="stat-label">Starting Dakshina</div></div>
+        <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Private & Authentic</div></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="oracle">
+      <div class="section-header">
+        <span class="section-eyebrow">Interactive Experience</span>
+        <h2 class="section-title">The Mystic Palm Oracle</h2>
+        <p class="section-sub">Select your focus and palm trait below to preview Sanya's intuitive insight—then send your personalized profile straight to WhatsApp.</p>
+      </div>
+
+      <div class="oracle-box">
+        <div>
+          <div class="oracle-group">
+            <span class="oracle-label">1. Which Hand Are We Checking?</span>
+            <div class="chip-row" data-group="hand">
+              <button class="oracle-chip selected" data-val="Right Hand (Active Karma)">Right Hand</button>
+              <button class="oracle-chip" data-val="Left Hand (Birth Blueprint)">Left Hand</button>
+              <button class="oracle-chip" data-val="Both Palms">Both Palms</button>
+            </div>
+          </div>
+
+          <div class="oracle-group">
+            <span class="oracle-label">2. Your Primary Question</span>
+            <div class="chip-row" data-group="focus">
+              <button class="oracle-chip selected" data-val="Love & Marriage">Love & Marriage</button>
+              <button class="oracle-chip" data-val="Career & Wealth">Career & Wealth</button>
+              <button class="oracle-chip" data-val="Foreign Travel & Luck">Foreign & Luck</button>
+              <button class="oracle-chip" data-val="Health & Peace">Health & Peace</button>
+            </div>
+          </div>
+
+          <div class="oracle-group" style="margin-bottom: 0;">
+            <span class="oracle-label">3. Notable Line Pattern You Notice</span>
+            <div class="chip-row" data-group="trait">
+              <button class="oracle-chip selected" data-val="Deep & Unbroken Line">Deep & Clear</button>
+              <button class="oracle-chip" data-val="Forked / Trident Mark">Forked / Trident</button>
+              <button class="oracle-chip" data-val="Faint or Broken Segments">Broken / Faint</button>
+              <button class="oracle-chip" data-val="Not Sure (Sanya Will Read)">Not Sure</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="oracle-result-card">
+          <div class="oracle-seal">✦ LIVE PREVIEW BY SANYA</div>
+          <h3 class="oracle-heading" id="oracleHeading">Love & Marriage • Deep & Clear</h3>
+          <p class="oracle-insight" id="oracleInsight"></p>
+          <a id="oracleWaBtn" href="#" target="_blank" rel="noopener" class="btn-primary-wa" style="width: 100%; justify-content: center;">
+            Send This Profile To Sanya on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="pricing">
+      <div class="section-header">
+        <span class="section-eyebrow">Sacred Offerings</span>
+        <h2 class="section-title">Choose Your Reading</h2>
+        <p class="section-sub">Transparent, accessible guidance starting from ₹222. Every session is personally analyzed by Sanya—no automated bots, ever.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <div class="tier-name">Rekha Spark</div>
+            <div class="tier-price">₹222 <span>/ session</span></div>
+            <p class="tier-desc">Perfect for quick clarity on one pressing life question.</p>
+            <ul class="tier-features">
+              <li>1 Focused Question (Love, Career, or Luck)</li>
+              <li>Analysis of Your Primary Palm Line</li>
+              <li>Personalized Voice Note / Text Summary</li>
+              <li>Direct WhatsApp Delivery</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919580834518?text=Namaste%20Sanya%20ji!%20I%20want%20to%20book%20the%20%E2%82%B9222%20Rekha%20Spark%20Palm%20Reading." target="_blank" rel="noopener" class="btn-gold-outline" style="justify-content: center;">
+            Book ₹222 Reading →
+          </a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="popular-tag">Most Popular</div>
+          <div>
+            <div class="tier-name">Sampoorna Hasta</div>
+            <div class="tier-price">₹555 <span>/ complete</span></div>
+            <p class="tier-desc">Full 4-line & planetary mount decoding for total life clarity.</p>
+            <ul class="tier-features">
+              <li>Life, Heart, Head & Fate Lines Decoded</li>
+              <li>All 7 Planetary Mounts + Special Marks</li>
+              <li>12-Month Upcoming Timing Forecast</li>
+              <li>3 Follow-up Questions on WhatsApp</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919580834518?text=Namaste%20Sanya%20ji!%20I%20want%20to%20book%20the%20%E2%82%B9555%20Sampoorna%20Hasta%20Complete%20Palm%20Reading." target="_blank" rel="noopener" class="btn-primary-wa" style="justify-content: center;">
+            Book ₹555 Reading →
+          </a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="tier-name">Soul Blueprint</div>
+            <div class="tier-price">₹1,111 <span>/ 1-on-1</span></div>
+            <p class="tier-desc">Deep dual-palm comparison with Vedic remedies & live consultation.</p>
+            <ul class="tier-features">
+              <li>Left vs Right Palm Karmic Comparison</li>
+              <li>Live 1-on-1 Call / Video Consultation</li>
+              <li>Custom Vedic Remedies & Gemstone Guidance</li>
+              <li>15 Days Priority WhatsApp Support</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919580834518?text=Namaste%20Sanya%20ji!%20I%20want%20to%20book%20the%20%E2%82%B91111%20Soul%20Blueprint%201-on-1%20Reading." target="_blank" rel="noopener" class="btn-gold-outline" style="justify-content: center;">
+            Book ₹1,111 Reading →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="process">
+      <div class="section-header">
+        <span class="section-eyebrow">Simple & Sacred</span>
+        <h2 class="section-title">How Your Reading Works</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Capture Your Palms</h3>
+          <p class="step-desc">Take clear, well-lit photos of both your left and right palms so every fine line and mount is visible.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3 class="step-title">Connect on WhatsApp</h3>
+          <p class="step-desc">Message Sanya directly on +91 95808 34518 with your chosen package (starting at ₹222) and palm photos.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Receive Your Destiny Map</h3>
+          <p class="step-desc">Get an accurate, compassionate, 12+ years-experience reading tailored to your life path and questions.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="font-display" style="color: var(--gold-300); font-size: 1.1rem; margin-bottom: 8px;">SANYA • SACRED PALMISTRY ATELIER</p>
+    <p>12+ Years Experience • Readings Starting From ₹222 • WhatsApp: +91 95808 34518</p>
+  </footer>
+
+  <a href="https://wa.me/919580834518?text=Namaste%20Sanya%20ji!%20I%20visited%20your%20website%20and%20want%20to%20book%20a%20palm%20reading%20(starting%20at%20%E2%82%B9222)." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+    <span class="wa-tooltip">Chat with Sanya • ₹222+</span>
+    <div class="wa-orb">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.5 2 2 6.49 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33A10 10 0 0 0 12.03 22C17.56 22 22 17.51 22 11.97 22 6.49 17.56 2 12.03 2zm5.82 14.23c-.25.7-1.44 1.34-1.99 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg>
+    </div>
+  </a>
+
+  <script>
+    const ring = document.getElementById('cursorRing');
+    const dot = document.getElementById('cursorDot');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let ringX = mouseX, ringY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a, button, .rekha-line, .mount-node, .oracle-chip').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('active'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('active'));
+    });
+
+    const canvas = document.getElementById('cosmos-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [], angle = 0;
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      stars = Array.from({ length: 120 }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.3, a: Math.random(),
+        speed: Math.random() * 0.015 + 0.005, gold: Math.random() > 0.45
+      }));
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawCosmos() {
+      ctx.clearRect(0, 0, W, H);
+      angle += 0.0018;
+      ctx.save();
+      ctx.translate(W * 0.5 + (mouseX - W * 0.5) * 0.02, H * 0.45 + (mouseY - H * 0.45) * 0.02);
+      ctx.rotate(angle);
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.05)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 12; i++) {
+        ctx.rotate((Math.PI * 2) / 12);
+        ctx.beginPath();
+        ctx.arc(140, 0, 140, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      for (const s of stars) {
+        s.a += s.speed;
+        const alpha = 0.25 + Math.abs(Math.sin(s.a)) * 0.7;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.gold ? `rgba(243, 208, 120, ${alpha})` : `rgba(196, 181, 253, ${alpha * 0.7})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawCosmos);
+    }
+    drawCosmos();
+
+    const hudTitle = document.getElementById('hudTitle');
+    const hudPlanet = document.getElementById('hudPlanet');
+    const hudDesc = document.getElementById('hudDesc');
+    const interactivePalmParts = document.querySelectorAll('.rekha-line, .mount-node');
+
+    function activatePalmPart(el) {
+      document.querySelectorAll('.rekha-line').forEach(l => l.classList.remove('active'));
+      if (el.classList.contains('rekha-line')) el.classList.add('active');
+      hudTitle.textContent = el.dataset.title;
+      hudPlanet.textContent = '✦ ' + el.dataset.planet.toUpperCase();
+      hudDesc.textContent = el.dataset.desc;
+    }
+
+    interactivePalmParts.forEach(part => {
+      part.addEventListener('mouseenter', () => activatePalmPart(part));
+      part.addEventListener('click', () => activatePalmPart(part));
+    });
+
+    const scanBtn = document.getElementById('scanTriggerBtn');
+    const palmStage = document.getElementById('palmStage');
+    let scanTimer = null;
+
+    scanBtn.addEventListener('click', () => {
+      palmStage.classList.add('scanning');
+      scanBtn.textContent = '✦ Scanning Planetary Lines...';
+      hudPlanet.textContent = '✦ BIOMETRIC ASTRAL SCAN ACTIVE';
+      hudTitle.textContent = 'Aligning Your 4 Major Lines...';
+      hudDesc.textContent = 'Detecting Karmic Nodes, Mount Elevations & Timing Windows. Connect with Sanya on WhatsApp for your full personal reading.';
+
+      const lines = Array.from(document.querySelectorAll('.rekha-line'));
+      let idx = 0;
+      clearInterval(scanTimer);
+      scanTimer = setInterval(() => {
+        activatePalmPart(lines[idx % lines.length]);
+        idx++;
+      }, 750);
+
+      setTimeout(() => {
+        clearInterval(scanTimer);
+        palmStage.classList.remove('scanning');
+        scanBtn.textContent = '✦ Scan Complete — Book Reading';
+        hudPlanet.textContent = '✦ SCAN COMPLETE • READY FOR SANYA';
+        hudTitle.textContent = 'Your Palm Blueprint Is Ready';
+        hudDesc.textContent = 'Send your palm photos to Sanya (+91 95808 34518) to unlock your complete destiny reading starting at ₹222.';
+      }, 3200);
+    });
+
+    const state = { hand: 'Right Hand (Active Karma)', focus: 'Love & Marriage', trait: 'Deep & Clear' };
+    const insights = {
+      'Love & Marriage': 'A distinct emotional signature on your Heart Line reveals deep loyalty and a pivotal relationship shift ahead. Sanya decodes exact marriage & soulmate timing.',
+      'Career & Wealth': 'Your Fate & Head Line intersection points to untapped abundance and leadership momentum. Sanya identifies your peak wealth windows.',
+      'Foreign Travel & Luck': 'Subtle travel lines near the Mount of Moon suggest distant horizons and sudden fortunate breakthroughs waiting to be activated.',
+      'Health & Peace': 'Your Life Line and Venus Mount reflect your core vitality and stress resilience. Sanya guides you on restoring energetic balance.'
+    };
+
+    const oracleHeading = document.getElementById('oracleHeading');
+    const oracleInsight = document.getElementById('oracleInsight');
+    const oracleWaBtn = document.getElementById('oracleWaBtn');
+
+    function updateOracle() {
+      oracleHeading.textContent = `${state.focus} • ${state.trait}`;
+      oracleInsight.textContent = insights[state.focus];
+      const msg = `Namaste Sanya ji! I used your Palm Oracle on the website.\n• Hand: ${state.hand}\n• Focus: ${state.focus}\n• Pattern: ${state.trait}\nI would love to book a palm reading (starting at ₹222).`;
+      oracleWaBtn.href = `https://wa.me/919580834518?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll('.chip-row').forEach(row => {
+      const group = row.dataset.group;
+      row.querySelectorAll('.oracle-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          row.querySelectorAll('.oracle-chip').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          state[group] = chip.dataset.val;
+          updateOracle();
+        });
+      });
+    });
+    updateOracle();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
